@@ -7,3 +7,5 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+policy_tier_model_tuned.pkl
