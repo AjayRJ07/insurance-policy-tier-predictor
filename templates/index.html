@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Policy Tier Prediction</title>
+    <style>
+        body {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Insurance Policy Tier Prediction</h2>
+
+    <form action="/predict" method="post">
+
+        Charges:
+        <input type="number" step="any" name="charges" required><br><br>
+
+        Annual Income:
+        <input type="number" step="any" name="Annual_Income" required><br><br>
+
+        Monthly Premium:
+        <input type="number" step="any" name="Monthly_Premium" required><br><br>
+
+        Number of Children:
+        <input type="number" name="children" required><br><br>
+
+        Smoker:
+        <select name="smoker">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+        </select><br><br>
+
+        Region:
+        <select name="region">
+            <option value="north">North</option>
+            <option value="south">South</option>
+            <option value="east">East</option>
+            <option value="west">West</option>
+            <option value="unknown">Unknown</option>
+        </select><br><br>
+
+        Age Group:
+        <select name="age_group">
+            <option value="teen">Teen</option>
+            <option value="young">Young</option>
+            <option value="adult">Adult</option>
+            <option value="middle_age">Middle_Age</option>
+            <option value="senior">Senior</option>
+            <option value="missing">Missing</option>
+        </select><br><br>
+
+        Sex:
+        <select name="sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="unknown">Unknown</option>
+        </select><br><br>
+
+        <input type="submit" value="Predict Policy Tier">
+
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Policy Tier: {{ prediction }}</h3>
+    {% endif %}
+
+</body>
+</html>
